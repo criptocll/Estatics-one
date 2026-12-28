@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-canvas: #f8f5f4;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2ecea;
+  --color-line: #e8e0dd;
+  --color-ink: #261d21;
+  --color-ink-muted: #6c5b62;
+  --color-accent: #9b4d6a;
+  --color-accent-hover: #833e58;
+  --color-accent-soft: #f5ebf0;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f8f5f4;
+    color: #261d21;
+    font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: "Cormorant Garamond", Georgia, Cambria, serif;
+  }
+}
+
+/* Safe area padding helpers for Android gesture bars & iOS home indicator */
+.pb-safe-nav {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pb-safe-content {
+  padding-bottom: calc(6.25rem + env(safe-area-inset-bottom));
+}
+
+.pt-safe-top {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth hairline scrollbars for horizontal date/filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

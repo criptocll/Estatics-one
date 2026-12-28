@@ -1,0 +1,6 @@
+{
+  "name": "Estudio Malva",
+  "description": "Aplicación web móvil progresiva para agendamiento de citas y gestión de estéticas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
