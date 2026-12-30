@@ -84,7 +84,6 @@ export function PublicBookingView({
   const [loadingSalon, setLoadingSalon] = useState(true);
   const [salonError, setSalonError] = useState<string | null>(null);
 
-  // 4-step wizard matching user's sketches
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedService, setSelectedService] = useState<ServiceDTO | null>(null);
   const [selectedStylist, setSelectedStylist] = useState<string>('any');
@@ -97,18 +96,15 @@ export function PublicBookingView({
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [selectedSlot, setSelectedSlot] = useState<TimeSlotOption | null>(null);
 
-  // Client form
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  // Confirmation
   const [confirmed, setConfirmed] = useState<AppointmentDTO | null>(null);
   const [copiedMsg, setCopiedMsg] = useState(false);
 
-  // Load salon + services
   useEffect(() => {
     let active = true;
     setLoadingSalon(true);
@@ -129,7 +125,6 @@ export function PublicBookingView({
         const tzToday = formatDateKeyInTz(new Date(), data.salon.timezone);
         setTodayKey(tzToday);
 
-        // Preselect the first open date starting today
         let candidate = tzToday;
         for (let i = 0; i < 14; i++) {
           const wd = String(getWeekdayIndex(candidate));
@@ -153,7 +148,6 @@ export function PublicBookingView({
     };
   }, [salonId, onSalonLoaded]);
 
-  // Build upcoming 21 days for the horizontal day strip
   const upcomingDays = useMemo(() => {
     const list: string[] = [];
     let cursor = todayKey;
@@ -387,7 +381,7 @@ export function PublicBookingView({
         <button
           type="button"
           onClick={onOpenOwnerLogin}
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#e8e0dd] bg-white px-3 text-[11px] font-medium text-[#5e4d54] transition hover:border-[#9b4d6a]/40 hover:text-[#261d21] whitespace-nowrap"
+          className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-full border border-[#e8e0dd] bg-white px-3 text-[11px] font-medium text-[#5e4d54] transition hover:border-[#9b4d6a]/40 hover:text-[#261d21]"
         >
           <Lock className="h-3 w-3 text-[#8d7c83]" />
           Acceso dueña
@@ -413,7 +407,7 @@ export function PublicBookingView({
     </section>
   );
 
-  // CONFIRMATION SCREEN (agendar_cita_5)
+  // CONFIRMATION SCREEN
   if (confirmed) {
     const confirmMsg = buildConfirmationMessage(confirmed, salon);
     const localDateKey = formatDateKeyInTz(new Date(confirmed.startsAt), salon.timezone);
@@ -787,7 +781,7 @@ export function PublicBookingView({
               </div>
             )}
 
-            {/* 3-Column Consistent Time Grid */}
+            {/* 3-Column Time Grid */}
             <div className="mt-5">
               {loadingSlots ? (
                 <div className="grid grid-cols-3 gap-2">
@@ -906,7 +900,7 @@ export function PublicBookingView({
               </div>
             </div>
 
-            {/* Summary Card ("TU CITA") */}
+            {/* Summary Card */}
             <div className="mt-5 rounded-3xl border border-[#efe8e5] bg-white p-5">
               <p className="text-[11px] font-medium tracking-[0.12em] text-[#9b4d6a] uppercase">
                 Tu cita
@@ -957,7 +951,7 @@ export function PublicBookingView({
         )}
       </main>
 
-      {/* Fixed Sticky Bottom CTA Bar (matching sketches) */}
+      {/* Fixed Sticky Bottom CTA Bar */}
       <div className="pb-safe-nav fixed right-0 bottom-0 left-0 z-40 border-t border-[#e8e0dd] bg-[#f8f5f4]/95 px-4 pt-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-md items-center gap-4 sm:max-w-lg">
           <div className="shrink-0">

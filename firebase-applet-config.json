@@ -3,6 +3,7 @@
   "appId": "1:915373714240:web:0628629833635f3a4768a5",
   "apiKey": "AIzaSyACHOlVPh-2acwNk9ma3fRou2MdNSPbmZk",
   "authDomain": "the-calling-f4flp.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-cac6c1a2-6a6e-42db-b5b3-4b7cddbad59d",
   "storageBucket": "the-calling-f4flp.firebasestorage.app",
   "messagingSenderId": "915373714240",
   "measurementId": "",

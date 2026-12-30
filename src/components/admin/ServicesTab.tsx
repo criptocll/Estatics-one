@@ -41,7 +41,6 @@ export function ServicesTab({
   const [svcSaving, setSvcSaving] = useState(false);
   const [svcError, setSvcError] = useState<string | null>(null);
 
-  // Tu salón quick settings (matching servicios sketch)
   const [salonName, setSalonName] = useState(salon.name);
   const [salonAddress, setSalonAddress] = useState(salon.address);
   const [salonPhone, setSalonPhone] = useState(salon.phoneWhatsapp);
@@ -194,7 +193,7 @@ export function ServicesTab({
     <div className="space-y-4">
       <h1 className="font-display text-3xl font-semibold text-[#261d21]">Servicios y horarios</h1>
 
-      {/* TU SALÓN card matching servicios sketch */}
+      {/* TU SALÓN card */}
       <form
         onSubmit={(e) => void handleSaveSalon(e)}
         className="rounded-3xl border border-[#efe8e5] bg-white p-5 shadow-xs"
@@ -311,7 +310,7 @@ export function ServicesTab({
         </button>
       </form>
 
-      {/* Servicios (N) card matching servicios sketch */}
+      {/* Servicios (N) card */}
       <section className="rounded-3xl border border-[#efe8e5] bg-white p-5 shadow-xs">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-sm font-semibold text-[#261d21]">

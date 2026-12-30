@@ -98,7 +98,7 @@ export function AdminDashboard({ onOpenPublicView, onSignedOut }: AdminDashboard
 
   return (
     <div className="min-h-screen bg-[#f8f5f4]">
-      {/* Compact Sticky Top Header (matching sketches: PANEL / Salon Name + Logout circle) */}
+      {/* Compact Sticky Top Header */}
       <header className="pt-safe-top sticky top-0 z-30 border-b border-[#e8e0dd]/70 bg-[#f8f5f4]/92 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-md items-center justify-between gap-3 px-4 sm:max-w-2xl sm:px-6">
           <div className="min-w-0">
@@ -146,7 +146,7 @@ export function AdminDashboard({ onOpenPublicView, onSignedOut }: AdminDashboard
         )}
       </main>
 
-      {/* Rounded 4-tab Bottom Navigation Bar (Orden del día | Métrica | Servicios | Más) */}
+      {/* Rounded 4-tab Bottom Navigation Bar */}
       <nav
         aria-label="Navegación del panel"
         className="pb-safe-nav fixed right-0 bottom-0 left-0 z-40 rounded-t-3xl border-t border-[#efe8e5] bg-white/95 px-2 pt-2 shadow-[0_-4px_20px_rgba(38,29,33,0.04)] backdrop-blur-md"

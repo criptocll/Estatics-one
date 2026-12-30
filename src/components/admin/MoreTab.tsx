@@ -52,19 +52,16 @@ export function MoreTab({
 }: MoreTabProps) {
   const [subView, setSubView] = useState<MoreSubView>('menu');
 
-  // Clientas state
   const [clients, setClients] = useState<ClientSummaryDTO[]>([]);
   const [clientSearch, setClientSearch] = useState('');
   const [loadingClients, setLoadingClients] = useState(false);
 
-  // Estilistas state
   const [stylistModalOpen, setStylistModalOpen] = useState(false);
   const [editingStylist, setEditingStylist] = useState<string | null>(null);
   const [stylistNameInput, setStylistNameInput] = useState('');
   const [stylistSaving, setStylistSaving] = useState(false);
   const [stylistError, setStylistError] = useState<string | null>(null);
 
-  // Configuracion state
   const [cfgName, setCfgName] = useState(salon.name);
   const [cfgAddress, setCfgAddress] = useState(salon.address);
   const [cfgPhone, setCfgPhone] = useState(salon.phoneWhatsapp);
@@ -317,7 +314,7 @@ export function MoreTab({
     );
   }
 
-  // SUBVIEW: CLIENTAS (clientas_13ba1e3a.PNG)
+  // SUBVIEW: CLIENTAS
   if (subView === 'clientas') {
     return (
       <div className="space-y-4">
@@ -409,7 +406,7 @@ export function MoreTab({
     );
   }
 
-  // SUBVIEW: ESTILISTAS (estilistas_02616da6.PNG)
+  // SUBVIEW: ESTILISTAS
   if (subView === 'estilistas') {
     return (
       <div className="space-y-4">
@@ -546,7 +543,7 @@ export function MoreTab({
     );
   }
 
-  // SUBVIEW: CONFIGURACIÓN DEL SALÓN (configuracion_del_salon_0e8d2a25.PNG)
+  // SUBVIEW: CONFIGURACIÓN DEL SALÓN
   const closedLabels = WEEKDAY_BUTTONS.filter((d) => cfgHours[d.key]?.closed).map(
     (d) => WEEKDAY_NAMES_FULL[d.key]?.toLowerCase() ?? d.full,
   );

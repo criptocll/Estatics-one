@@ -63,7 +63,7 @@ export function MetricsTab() {
     <div className="space-y-4">
       <h1 className="font-display text-3xl font-semibold text-[#261d21]">Métrica</h1>
 
-      {/* Rounded Segmented Pill Switch (matching metricas sketch) */}
+      {/* Rounded Segmented Pill Switch */}
       <div className="grid grid-cols-2 gap-1 rounded-full border border-[#efe8e5] bg-white p-1 shadow-xs">
         <button
           type="button"

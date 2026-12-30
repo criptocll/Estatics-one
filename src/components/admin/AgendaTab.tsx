@@ -283,7 +283,7 @@ export function AgendaTab({ salon, services }: AgendaTabProps) {
 
   return (
     <div className="space-y-3.5">
-      {/* Date Selector Pill Card (matching orden_del_dia sketch) */}
+      {/* Date Selector Pill Card */}
       <div className="flex items-center justify-between gap-2 rounded-3xl border border-[#efe8e5] bg-white px-2 py-2.5 shadow-xs">
         <button
           type="button"
@@ -343,7 +343,7 @@ export function AgendaTab({ salon, services }: AgendaTabProps) {
         <button
           type="button"
           onClick={() => setStylistFilter('all')}
-          className={`min-h-[36px] shrink-0 rounded-full px-4 text-xs font-semibold transition whitespace-nowrap ${
+          className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-4 text-xs font-semibold transition ${
             stylistFilter === 'all'
               ? 'bg-[#9b4d6a] text-white'
               : 'border border-[#e8e0dd] bg-white text-[#5e4d54] hover:border-[#d6c2c9]'
@@ -356,7 +356,7 @@ export function AgendaTab({ salon, services }: AgendaTabProps) {
             key={st}
             type="button"
             onClick={() => setStylistFilter(st)}
-            className={`min-h-[36px] shrink-0 rounded-full px-4 text-xs font-medium transition whitespace-nowrap ${
+            className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-4 text-xs font-medium transition ${
               stylistFilter === st
                 ? 'bg-[#9b4d6a] text-white'
                 : 'border border-[#e8e0dd] bg-white text-[#5e4d54] hover:border-[#d6c2c9]'
@@ -476,7 +476,7 @@ export function AgendaTab({ salon, services }: AgendaTabProps) {
                   </div>
 
                   <span
-                    className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap ${statusClass}`}
+                    className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold ${statusClass}`}
                   >
                     {appt.isBlock ? 'Bloqueo' : STATUS_LABELS[appt.status]}
                   </span>
